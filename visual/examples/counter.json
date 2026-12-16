@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "id": "counter",
+  "title": "Counter room example",
+  "status": "example",
+  "view": "component",
+  "focus": "rooms",
+  "definitions": [
+    {
+      "id": "com.clodhub.realtime-rooms",
+      "name": "Realtime rooms",
+      "kind": "component",
+      "status": "example",
+      "package": "pkg:clod/com.clodhub/realtime-rooms",
+      "version": "0.15.0",
+      "ports": [
+        {
+          "id": "game-adapter",
+          "name": "Game adapter",
+          "direction": "input",
+          "kind": "interface",
+          "type": "com.clodhub/game-adapter",
+          "version": "1.0.0",
+          "required": true,
+          "cardinality": "one"
+        },
+        {
+          "id": "guest-identity",
+          "name": "Guest identity",
+          "direction": "input",
+          "kind": "interface",
+          "type": "com.clodhub/guest-identity",
+          "version": "1.0.0",
+          "required": true,
+          "cardinality": "one"
+        },
+        {
+          "id": "room-session",
+          "name": "Room session",
+          "direction": "output",
+          "kind": "interface",
+          "type": "com.clodhub/room-session",
+          "version": "1.0.0"
+        }
+      ],
+      "settings": []
+    },
+    {
+      "id": "counter",
+      "name": "Counter adapter",
+      "kind": "application",
+      "status": "example",
+      "revision": "0.1.0",
+      "ports": [
+        {
+          "id": "game",
+          "name": "Counter rules",
+          "direction": "output",
+          "kind": "interface",
+          "type": "com.clodhub/game-adapter",
+          "version": "1.0.0"
+        }
+      ],
+      "settings": []
+    },
+    {
+      "id": "identity",
+      "name": "Guest identity",
+      "kind": "application",
+      "status": "example",
+      "revision": "0.1.0",
+      "ports": [
+        {
+          "id": "guest-identity",
+          "name": "Guest identity",
+          "direction": "output",
+          "kind": "interface",
+          "type": "com.clodhub/guest-identity",
+          "version": "1.0.0"
+        }
+      ],
+      "settings": []
+    },
+    {
+      "id": "browser",
+      "name": "Browser",
+      "kind": "application",
+      "status": "example",
+      "revision": "0.1.0",
+      "ports": [
+        {
+          "id": "room",
+          "name": "Room session",
+          "direction": "input",
+          "kind": "interface",
+          "type": "com.clodhub/room-session",
+          "version": "1.0.0",
+          "required": true,
+          "cardinality": "one"
+        }
+      ],
+      "settings": []
+    }
+  ],
+  "instances": [
+    {
+      "id": "counter",
+      "name": "Counter",
+      "definition": "counter",
+      "configuration": {}
+    },
+    {
+      "id": "identity",
+      "name": "Identity",
+      "definition": "identity",
+      "configuration": {}
+    },
+    {
+      "id": "rooms",
+      "name": "Rooms",
+      "definition": "com.clodhub.realtime-rooms",
+      "configuration": {}
+    },
+    {
+      "id": "browser",
+      "name": "Browser",
+      "definition": "browser",
+      "configuration": {}
+    }
+  ],
+  "connections": [
+    {
+      "source": {
+        "instance": "counter",
+        "port": "game"
+      },
+      "target": {
+        "instance": "rooms",
+        "port": "game-adapter"
+      }
+    },
+    {
+      "source": {
+        "instance": "identity",
+        "port": "guest-identity"
+      },
+      "target": {
+        "instance": "rooms",
+        "port": "guest-identity"
+      }
+    },
+    {
+      "source": {
+        "instance": "rooms",
+        "port": "room-session"
+      },
+      "target": {
+        "instance": "browser",
+        "port": "room"
+      }
+    }
+  ]
+}
